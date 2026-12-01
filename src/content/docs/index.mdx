@@ -79,9 +79,10 @@ import chromeGithub from '../../assets/media/chrome-github.png';
 		and rewrites only what touches the machine.
 	</Card>
 	<Card title="GPU-accelerated" icon="star">
-		The guest's OpenGL and Vulkan run on the iPhone's GPU, through
-		virglrenderer: desktops composite in hardware, and 3D apps and games
-		render on it.
+		The guest's OpenGL and Vulkan run on the iPhone's GPU: OpenGL through
+		virglrenderer, ANGLE and MoltenVK, and Vulkan through Venus on
+		KosmicKrisp. Desktops composite in hardware, and 3D apps and games render
+		on it.
 	</Card>
 	<Card title="Made for the phone" icon="approve-check">
 		Touch is a tablet, a key row adds Esc, Ctrl, Super, Tab, function keys and
@@ -95,16 +96,17 @@ import chromeGithub from '../../assets/media/chrome-github.png';
 
 <div class="feature-row">
 	<Clip
-		src="/media/monitor.mp4"
-		poster={monitorPoster}
-		alt="An iPhone Duo is plugged into a monitor, starts Ubuntu, which fills the monitor, then works as its trackpad and keyboard to open Chrome and search. Captions mark the parts shown sped up."
+		src="/media/blender.mp4"
+		poster={blenderPoster}
+		alt="Blender opens from Ubuntu's app grid on an iPad Pro, then orbits and pans around the default cube on Vulkan, and the cube is deleted from its right-click menu. Captions mark the part shown sped up."
 	/>
 	<div>
-		### An external monitor is the VM's screen
+		### Vulkan on the GPU, Blender included
 
-		Plug in a monitor and the desktop fills it at the monitor's own
-		resolution, while the iPhone or iPad becomes its trackpad.
-		[More on monitors →](/crate/guides/external-monitor/)
+		The guest's Vulkan runs on the GPU too, through Venus on KosmicKrisp, on
+		an A14 or M1 and later. On an iPad Pro, Blender's viewport orbits at the
+		display's rate, and SuperTuxKart races at over 100 frames a second.
+		[Installing Blender →](/crate/guides/blender/)
 	</div>
 </div>
 
@@ -126,17 +128,16 @@ import chromeGithub from '../../assets/media/chrome-github.png';
 
 <div class="feature-row">
 	<Clip
-		src="/media/blender.mp4"
-		poster={blenderPoster}
-		alt="Blender opens from Ubuntu's app grid on an iPad Pro, then orbits and pans around the default cube on Vulkan, and the cube is deleted from its right-click menu. Captions mark the part shown sped up."
+		src="/media/monitor.mp4"
+		poster={monitorPoster}
+		alt="An iPhone Duo is plugged into a monitor, starts Ubuntu, which fills the monitor, then works as its trackpad and keyboard to open Chrome and search. Captions mark the parts shown sped up."
 	/>
 	<div>
-		### Vulkan on the GPU, Blender included
+		### An external monitor is the VM's screen
 
-		The guest's Vulkan runs on the GPU too, through Venus on KosmicKrisp, on
-		an A14 or M1 and later. On an iPad Pro, Blender's viewport orbits at the
-		display's rate, and SuperTuxKart races at over 100 frames a second.
-		[Installing Blender →](/crate/guides/blender/)
+		Plug in a monitor and the desktop fills it at the monitor's own
+		resolution, while the iPhone or iPad becomes its trackpad.
+		[More on monitors →](/crate/guides/external-monitor/)
 	</div>
 </div>
 
