@@ -59,6 +59,13 @@ On an iPad Pro (M4), the default scene redraws in about 18 ms in Solid view and
 23 ms in Material Preview, and orbiting follows your finger at the display's
 rate.
 
+## Turn off Continuous Grab
+
+For now, also open **Edit › Preferences › Input**, and under **Mouse** turn
+off **Continuous Grab**. With it on, orbiting, panning or moving something by
+dragging jumps around: Blender keeps moving the pointer back while you drag,
+which the VM's pointer can't follow yet. A later crate update won't need this.
+
 ## An Ubuntu VM with an older Mesa
 
 Ubuntu 26.04 itself still has Mesa 26.0, whose GPU Vulkan can't draw to a
