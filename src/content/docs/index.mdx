@@ -56,6 +56,7 @@ import Clip from '../../components/Clip.astro';
 import Shot from '../../components/Shot.astro';
 import monitorPoster from '../../assets/media/monitor-clip-poster.jpg';
 import gpuPoster from '../../assets/media/gpu-clip-poster.jpg';
+import blenderPoster from '../../assets/media/blender-clip-poster.jpg';
 import solidcraft from '../../assets/media/solidcraft.png';
 import kde from '../../assets/media/kde.png';
 import chromeGithub from '../../assets/media/chrome-github.png';
@@ -78,8 +79,9 @@ import chromeGithub from '../../assets/media/chrome-github.png';
 		and rewrites only what touches the machine.
 	</Card>
 	<Card title="GPU-accelerated" icon="star">
-		The guest's OpenGL runs on the iPhone's GPU, through virglrenderer, ANGLE
-		and MoltenVK: desktops composite in hardware, and 3D apps render on it.
+		The guest's OpenGL and Vulkan run on the iPhone's GPU, through
+		virglrenderer: desktops composite in hardware, and 3D apps and games
+		render on it.
 	</Card>
 	<Card title="Made for the phone" icon="approve-check">
 		Touch is a tablet, a key row adds Esc, Ctrl, Super, Tab, function keys and
@@ -119,6 +121,22 @@ import chromeGithub from '../../assets/media/chrome-github.png';
 		glmark2 scores 1092 across four of its 3D scenes, and Chrome runs the
 		WebGL Aquarium with 500 fish at about 60 frames a second.
 		[See every feature →](/crate/features/)
+	</div>
+</div>
+
+<div class="feature-row">
+	<Clip
+		src="/media/blender.mp4"
+		poster={blenderPoster}
+		alt="Blender opens from Ubuntu's app grid on an iPad Pro, then orbits and pans around the default cube on Vulkan, and the cube is deleted from its right-click menu. Captions mark the part shown sped up."
+	/>
+	<div>
+		### Vulkan on the GPU, Blender included
+
+		The guest's Vulkan runs on the GPU too, through Venus on KosmicKrisp, on
+		an A14 or M1 and later. On an iPad Pro, Blender's viewport orbits at the
+		display's rate, and SuperTuxKart races at over 100 frames a second.
+		[Installing Blender →](/crate/guides/blender/)
 	</div>
 </div>
 
