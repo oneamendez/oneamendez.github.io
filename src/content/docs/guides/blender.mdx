@@ -12,7 +12,10 @@ it installs with one command and remembers its settings.
 
 <Clip src="/media/blender.mp4" poster={blenderPoster} alt="Blender opens from Ubuntu's app grid on an iPad Pro, then orbits and pans around the default cube on Vulkan, and the cube is deleted from its right-click menu. Captions mark the part shown sped up." caption="Blender on the iPad's GPU, in real time." />
 
-## What it needs
+Getting it working takes four steps, in order. Installing it isn't the last
+one: until step 3 it starts on the CPU, and slowly.
+
+## 1. Check what it needs
 
 - **crate 0.2 or later**, on an iPhone or iPad with Metal 4: an A14 or M1 chip,
   or later.
@@ -35,7 +38,7 @@ it installs with one command and remembers its settings.
 Arch Linux ARM has no Blender package, and Debian 13's Mesa is too old for
 Vulkan on the GPU, so it starts with that off.
 
-## Install it
+## 2. Install it
 
 In the VM's terminal:
 
@@ -43,9 +46,10 @@ In the VM's terminal:
 sudo apt install blender
 ```
 
-It downloads about 180 MB. Blender then appears among the VM's apps.
+It downloads about 180 MB. Blender then appears among the VM's apps, but it
+isn't ready yet: carry on with steps 3 and 4.
 
-## Switch the viewport to Vulkan
+## 3. Switch the viewport to Vulkan
 
 Blender starts on OpenGL, which it can only get on the CPU in the VM (it needs
 OpenGL 4.3), so it's slow until it uses Vulkan:
@@ -64,12 +68,14 @@ On an iPad Pro (M4), the default scene redraws in about 18 ms in Solid view and
 23 ms in Material Preview, and orbiting follows your finger at the display's
 rate.
 
-## Turn off Continuous Grab
+## 4. Turn off Continuous Grab
 
-For now, also open **Edit › Preferences › Input**, and under **Mouse** turn
-off **Continuous Grab**. With it on, orbiting, panning or moving something by
+For now, open **Edit › Preferences › Input**, and under **Mouse** turn off
+**Continuous Grab**. With it on, orbiting, panning or moving something by
 dragging jumps around: Blender keeps moving the pointer back while you drag,
 which the VM's pointer can't follow yet. A later crate update won't need this.
+
+That's it: Blender now draws on the GPU, and remembers both settings.
 
 ## An Ubuntu VM with an older Mesa
 
