@@ -15,6 +15,12 @@ kernel needs.
 When the desktop changes size, on an external monitor for one, Xfce's panel,
 icons and windows follow it, but the wallpaper keeps its old size.
 
+## Debian 13 starts with Vulkan on the GPU off
+
+Its Mesa offers a GPU Vulkan device that can't draw to a window, so a Vulkan app
+would pick it and fail. Its Vulkan apps draw on the CPU until Debian ships Mesa
+26.2. Each VM's settings can turn **Vulkan on the GPU** on or off.
+
 ## GNOME may not resize to fit a monitor
 
 If Ubuntu's desktop doesn't fill an external monitor, open Settings › Displays

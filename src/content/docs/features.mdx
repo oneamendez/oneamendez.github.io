@@ -42,6 +42,11 @@ The guest's OpenGL runs on the iPhone's GPU through virglrenderer, ANGLE and
 MoltenVK. Desktops composite in hardware, browsers accelerate canvas, WebGL and
 WebGPU, and 3D apps render on the GPU.
 
+Vulkan runs on the GPU too, on an A14 or M1 and later: through virglrenderer's
+Venus on KosmicKrisp, Mesa's Vulkan driver for Metal, and each frame goes to
+the desktop without a copy. SuperTuxKart races at over 100 frames a second on an
+iPad Pro (M4), and [Blender](/crate/guides/blender/)'s viewport draws on the GPU.
+
 On an iPhone Duo (A20 Pro), with OpenGL ES 3.1 at 952 × 608:
 
 - **glmark2**, the standard Linux OpenGL benchmark, scores 1092 across four of

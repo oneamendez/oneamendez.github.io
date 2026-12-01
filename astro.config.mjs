@@ -65,6 +65,7 @@ export default defineConfig({
 						{ label: 'Turning on JIT', slug: 'guides/jit' },
 						{ label: 'Using a VM', slug: 'guides/using-a-vm' },
 						{ label: 'External monitor', slug: 'guides/external-monitor' },
+						{ label: 'Blender', slug: 'guides/blender' },
 						{ label: 'Memory and disk', slug: 'guides/memory-and-disk' },
 						{ label: 'Logs and bug reports', slug: 'guides/logs' },
 					],
