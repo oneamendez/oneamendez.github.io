@@ -43,14 +43,20 @@ one: until step 3 it starts on the CPU, and slowly.
 
 2. ### Install it
 
-   In the VM's terminal:
+   In the VM's terminal, update the package lists first: the images ship
+   without them, so apt can't find Blender until it has fetched them.
 
    ```sh
+   sudo apt update
    sudo apt install blender
    ```
 
    It downloads about 180 MB. Blender then appears among the VM's apps, but it
    isn't ready yet: carry on with steps 3 and 4.
+
+   In the other Linuxes: Debian takes the same two commands, but Blender draws
+   on the CPU there, since Debian 13 starts with Vulkan on the GPU off. Arch
+   Linux ARM has no Blender package; its own update is `sudo pacman -Syu`.
 
 3. ### Switch the viewport to Vulkan
 
