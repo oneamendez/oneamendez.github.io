@@ -3,9 +3,14 @@ title: Blender
 description: "Run Blender on the iPhone's or iPad's GPU in an Ubuntu VM: what it needs, installing it, and switching its viewport to Vulkan."
 ---
 
+import Clip from '../../../components/Clip.astro';
+import blenderPoster from '../../../assets/media/blender-clip-poster.jpg';
+
 Blender's viewport can draw on the iPhone's or iPad's GPU, through the VM's
 Vulkan. It isn't in the images, since it adds about 590 MB to a VM's disk, but
 it installs with one command and remembers its settings.
+
+<Clip src="/media/blender.mp4" poster={blenderPoster} alt="Blender opens from Ubuntu's app grid on an iPad Pro, then orbits and pans around the default cube on Vulkan, and the cube is deleted from its right-click menu. Captions mark the part shown sped up." caption="Blender on the iPad's GPU, in real time." />
 
 ## What it needs
 
