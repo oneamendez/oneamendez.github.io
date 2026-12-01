@@ -70,21 +70,22 @@ which the VM's pointer can't follow yet. A later crate update won't need this.
 
 Ubuntu 26.04 itself still has Mesa 26.0, whose GPU Vulkan can't draw to a
 window: Blender would start on it and fail to show anything. The images take
-Mesa 26.2 from Ubuntu's `resolute-proposed`, Mesa alone. To do the same in a VM
+Mesa 26.2 from Ubuntu's `resolute-proposed`, with the libdrm it needs and
+nothing else. To do the same in a VM
 installed before that:
 
 ```sh
 echo "deb http://ports.ubuntu.com/ubuntu-ports resolute-proposed main restricted universe" \
   | sudo tee /etc/apt/sources.list.d/resolute-proposed.list
-printf 'Package: *\nPin: release a=resolute-proposed\nPin-Priority: 100\n\nPackage: src:mesa\nPin: release a=resolute-proposed\nPin-Priority: 990\n' \
+printf 'Package: *\nPin: release a=resolute-proposed\nPin-Priority: 100\n\nPackage: src:mesa src:libdrm\nPin: release a=resolute-proposed\nPin-Priority: 990\n' \
   | sudo tee /etc/apt/preferences.d/mesa-proposed
 sudo apt update
 sudo apt install mesa-vulkan-drivers
 sudo apt upgrade
 ```
 
-Only packages built from Mesa come from `resolute-proposed`; everything else
-stays on Ubuntu's release.
+Only Mesa and the libdrm it needs come from `resolute-proposed`; everything
+else stays on Ubuntu's release.
 
 ## If it's slow or doesn't start
 
