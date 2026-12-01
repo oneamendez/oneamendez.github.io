@@ -1,9 +1,9 @@
 ---
 title: Blender
-description: "Run Blender on the iPhone's or iPad's GPU in an Ubuntu VM: what it needs, installing it, and switching its viewport to Vulkan."
+description: "Run Blender on the iPhone's or iPad's GPU in the Ubuntu GNOME image: what it needs, installing it, and starting it on Vulkan."
 ---
 
-import { Steps } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import Clip from '../../../components/Clip.astro';
 import blenderPoster from '../../../assets/media/blender-clip-poster.jpg';
 
@@ -11,10 +11,20 @@ Blender's viewport can draw on the iPhone's or iPad's GPU, through the VM's
 Vulkan. It isn't in the images, since it adds about 590 MB to a VM's disk, but
 it installs with one command and remembers its settings.
 
+<Aside type="caution" title="Ubuntu GNOME only">
+	Blender needs the **Ubuntu GNOME** image. The others can't run it on the GPU:
+
+	- **Debian 13** (KDE and Xfce): its Mesa, 25.0, can't show the GPU's Vulkan
+	  in a window, so crate starts Debian VMs with **Vulkan on the GPU** off,
+	  and Blender has no GPU to draw on.
+	- **Arch Linux ARM** (KDE and Xfce): it has the GPU's Vulkan, but no
+	  Blender package. Arch Linux ARM doesn't build Blender for arm64.
+</Aside>
+
 <Clip src="/media/blender.mp4" poster={blenderPoster} alt="Blender opens from Ubuntu's app grid on an iPad Pro, then orbits and pans around the default cube on Vulkan, and the cube is deleted from its right-click menu. Captions mark the part shown sped up." caption="Blender on the iPad's GPU, in real time." />
 
 Getting it working takes four steps, in order. Installing it isn't the last
-one: until step 3 it starts on the CPU, and slowly.
+one: until step 3, it doesn't open.
 
 <Steps>
 
@@ -25,9 +35,10 @@ one: until step 3 it starts on the CPU, and slowly.
    - **KosmicKrisp**, the Vulkan driver in **Settings › Graphics › Vulkan
      driver**. It's the default. MoltenVK, the other choice, lacks what
      Blender's Vulkan needs.
-   - **An Ubuntu VM** whose Mesa is 26.2 or later, with **Vulkan on the GPU**
-     on in its settings (the default for Ubuntu). Check the Mesa version in the
-     VM's terminal:
+   - **The Ubuntu GNOME image**, with Mesa 26.2 or later and **Vulkan on the
+     GPU** on in the VM's settings (the default for Ubuntu). A VM installed
+     with crate 0.2 or later has both. Check the Mesa version in the VM's
+     terminal:
 
      ```sh
      dpkg-query -W mesa-vulkan-drivers
@@ -37,9 +48,6 @@ one: until step 3 it starts on the CPU, and slowly.
      [An Ubuntu VM with an older Mesa](#an-ubuntu-vm-with-an-older-mesa).
    - **Memory:** Blender's Material Preview takes about 2 GB more than the idle
      desktop. Give the VM 6 GB or more in its settings.
-
-   Arch Linux ARM has no Blender package, and Debian 13's Mesa is too old for
-   Vulkan on the GPU, so it starts with that off.
 
 2. ### Install it
 
@@ -51,27 +59,24 @@ one: until step 3 it starts on the CPU, and slowly.
    sudo apt install blender
    ```
 
-   It downloads about 180 MB. Blender then appears among the VM's apps, but it
-   isn't ready yet: carry on with steps 3 and 4.
+   It downloads about 180 MB. Blender then appears among the VM's apps, but
+   don't open it from there yet: it won't start until step 3.
 
-   In the other Linuxes: Debian takes the same two commands, but Blender draws
-   on the CPU there, since Debian 13 starts with Vulkan on the GPU off. Arch
-   Linux ARM has no Blender package; its own update is `sudo pacman -Syu`.
+3. ### Start it on Vulkan
 
-3. ### Switch the viewport to Vulkan
-
-   Blender starts on OpenGL, which it can only get on the CPU in the VM (it
-   needs OpenGL 4.3), so it's slow until it uses Vulkan:
-
-   1. Open **Edit › Preferences › System**.
-   2. Set **Backend** to **Vulkan**.
-   3. Quit Blender and open it again. It remembers the setting.
-
-   To try it once without changing the setting, start it from the terminal:
+   Blender starts on OpenGL, and the VM can't give it the OpenGL it needs
+   (4.3), so from the app grid it doesn't open. Start it on Vulkan from the
+   VM's terminal instead:
 
    ```sh
    blender --gpu-backend vulkan
    ```
+
+   Then make Vulkan its default, so it opens from the app grid too:
+
+   1. Open **Edit › Preferences › System**.
+   2. Set **Backend** to **Vulkan**.
+   3. Quit Blender. It saves the setting, and opens on Vulkan from then on.
 
    On an iPad Pro (M4), the default scene redraws in about 18 ms in Solid view
    and 23 ms in Material Preview, and orbiting follows your finger at the
@@ -115,7 +120,7 @@ else stays on Ubuntu's release.
 - Check **Settings › Graphics** in crate shows **KosmicKrisp**, and the VM's
   settings have **Vulkan on the GPU** on. A change to either applies the next
   time crate opens or the VM starts.
-- If Blender won't start after switching to Vulkan, start it with
-  `blender --gpu-backend opengl` and set the backend back.
+- If `blender --gpu-backend vulkan` doesn't open either, check the VM's Mesa
+  is 26.2 or later (step 1): an older Mesa's Vulkan can't draw to a window.
 - [Export the logs](/crate/guides/logs/) and
   [open an issue](https://github.com/oneamendez/crate-ios/issues).
