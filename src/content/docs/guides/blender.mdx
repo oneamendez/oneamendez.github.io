@@ -3,6 +3,7 @@ title: Blender
 description: "Run Blender on the iPhone's or iPad's GPU in an Ubuntu VM: what it needs, installing it, and switching its viewport to Vulkan."
 ---
 
+import { Steps } from '@astrojs/starlight/components';
 import Clip from '../../../components/Clip.astro';
 import blenderPoster from '../../../assets/media/blender-clip-poster.jpg';
 
@@ -15,69 +16,74 @@ it installs with one command and remembers its settings.
 Getting it working takes four steps, in order. Installing it isn't the last
 one: until step 3 it starts on the CPU, and slowly.
 
-## 1. Check what it needs
+<Steps>
 
-- **crate 0.2 or later**, on an iPhone or iPad with Metal 4: an A14 or M1 chip,
-  or later.
-- **KosmicKrisp**, the Vulkan driver in **Settings › Graphics › Vulkan driver**.
-  It's the default. MoltenVK, the other choice, lacks what Blender's Vulkan
-  needs.
-- **An Ubuntu VM** whose Mesa is 26.2 or later, with **Vulkan on the GPU** on
-  in its settings (the default for Ubuntu). Check the Mesa version in the VM's
-  terminal:
+1. ### Check what it needs
 
-  ```sh
-  dpkg-query -W mesa-vulkan-drivers
-  ```
+   - **crate 0.2 or later**, on an iPhone or iPad with Metal 4: an A14 or M1
+     chip, or later.
+   - **KosmicKrisp**, the Vulkan driver in **Settings › Graphics › Vulkan
+     driver**. It's the default. MoltenVK, the other choice, lacks what
+     Blender's Vulkan needs.
+   - **An Ubuntu VM** whose Mesa is 26.2 or later, with **Vulkan on the GPU**
+     on in its settings (the default for Ubuntu). Check the Mesa version in the
+     VM's terminal:
 
-  If it's older, or not installed, see
-  [An Ubuntu VM with an older Mesa](#an-ubuntu-vm-with-an-older-mesa).
-- **Memory:** Blender's Material Preview takes about 2 GB more than the idle
-  desktop. Give the VM 6 GB or more in its settings.
+     ```sh
+     dpkg-query -W mesa-vulkan-drivers
+     ```
 
-Arch Linux ARM has no Blender package, and Debian 13's Mesa is too old for
-Vulkan on the GPU, so it starts with that off.
+     If it's older, or not installed, see
+     [An Ubuntu VM with an older Mesa](#an-ubuntu-vm-with-an-older-mesa).
+   - **Memory:** Blender's Material Preview takes about 2 GB more than the idle
+     desktop. Give the VM 6 GB or more in its settings.
 
-## 2. Install it
+   Arch Linux ARM has no Blender package, and Debian 13's Mesa is too old for
+   Vulkan on the GPU, so it starts with that off.
 
-In the VM's terminal:
+2. ### Install it
 
-```sh
-sudo apt install blender
-```
+   In the VM's terminal:
 
-It downloads about 180 MB. Blender then appears among the VM's apps, but it
-isn't ready yet: carry on with steps 3 and 4.
+   ```sh
+   sudo apt install blender
+   ```
 
-## 3. Switch the viewport to Vulkan
+   It downloads about 180 MB. Blender then appears among the VM's apps, but it
+   isn't ready yet: carry on with steps 3 and 4.
 
-Blender starts on OpenGL, which it can only get on the CPU in the VM (it needs
-OpenGL 4.3), so it's slow until it uses Vulkan:
+3. ### Switch the viewport to Vulkan
 
-1. Open **Edit › Preferences › System**.
-2. Set **Backend** to **Vulkan**.
-3. Quit Blender and open it again. It remembers the setting.
+   Blender starts on OpenGL, which it can only get on the CPU in the VM (it
+   needs OpenGL 4.3), so it's slow until it uses Vulkan:
 
-To try it once without changing the setting, start it from the terminal:
+   1. Open **Edit › Preferences › System**.
+   2. Set **Backend** to **Vulkan**.
+   3. Quit Blender and open it again. It remembers the setting.
 
-```sh
-blender --gpu-backend vulkan
-```
+   To try it once without changing the setting, start it from the terminal:
 
-On an iPad Pro (M4), the default scene redraws in about 18 ms in Solid view and
-23 ms in Material Preview, and orbiting follows your finger at the display's
-rate.
+   ```sh
+   blender --gpu-backend vulkan
+   ```
 
-## 4. Turn off Continuous Grab
+   On an iPad Pro (M4), the default scene redraws in about 18 ms in Solid view
+   and 23 ms in Material Preview, and orbiting follows your finger at the
+   display's rate.
 
-For now, open **Edit › Preferences › Input**, and under **Mouse** turn off
-**Continuous Grab**. With it on, orbiting, panning or moving something by
-dragging jumps around: Blender keeps moving the pointer back while you drag,
-which the VM's pointer can't follow yet. A later crate update won't need this.
+4. ### Turn off Continuous Grab
 
-That's it: Blender now draws on the GPU, and remembers both settings.
+   For now, open **Edit › Preferences › Input**, and under **Mouse** turn off
+   **Continuous Grab**. With it on, orbiting, panning or moving something by
+   dragging jumps around: Blender keeps moving the pointer back while you drag,
+   which the VM's pointer can't follow yet. A later crate update won't need
+   this.
 
-## An Ubuntu VM with an older Mesa
+   That's it: Blender now draws on the GPU, and remembers both settings.
+
+</Steps>
+
+### An Ubuntu VM with an older Mesa
 
 Ubuntu 26.04 itself still has Mesa 26.0, whose GPU Vulkan can't draw to a
 window: Blender would start on it and fail to show anything. The images take
@@ -98,7 +104,7 @@ sudo apt upgrade
 Only Mesa and the libdrm it needs come from `resolute-proposed`; everything
 else stays on Ubuntu's release.
 
-## If it's slow or doesn't start
+### If it's slow or doesn't start
 
 - Check **Settings › Graphics** in crate shows **KosmicKrisp**, and the VM's
   settings have **Vulkan on the GPU** on. A change to either applies the next
